@@ -121,8 +121,10 @@ def main() -> int:
     catalog = json.loads((ROOT / "plugins.json").read_text(encoding="utf-8"))
     failures = []
     entries = {entry["id"]: entry for entry in catalog["plugins"]}  # one per id for os/arch any
-    with Host(options.cilogg, options.tshark, options.text2pcap) as host:
-        for entry in entries.values():
+    for entry in entries.values():
+        # A fresh host per package: its cases decode with that package alone, so one pack's
+        # broad previews cannot take another pack's lines.
+        with Host(options.cilogg, options.tshark, options.text2pcap) as host:
             plugin = install(host, entry, failures)
             if plugin is None or entry.get("kind") != "config-pack":
                 continue

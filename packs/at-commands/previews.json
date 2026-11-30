@@ -28,7 +28,7 @@
             "format": "fields",
             "name": "Modem AT command (known)",
             "offset": null,
-            "regex": "^(?:(?<hdr>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}:\\d{2}:\\d{2}\\.\\d{3}\\s+\\[(?:RX|TX)\\])\\s+-\\s+)?\\s*(?<payload>(?:#\\d+\\s+)?AT(?:#|\\+)(?:SSLSECDATA|LPURCMODE|CACHEDNS|DIALMODE|SCFGEXT2|SCFGEXT3|CGDCONT|DTMFCFG|E2SMSRI|ISMSCFG|SCFGEXT|SMSMODE|TEMPMON|DVICLK|FTPCFG|M2MATP|SWPKGV|CEVDP|CODEC|HWREV|PSMRI|RFSTS|SGACT|SSEND|SSLEN|CCID|CFLO|CFVR|DTMF|MONI|PSEL|QDNS|SCFG|STIA|WS46|BND|DVI|GMM|GMR|QSS|SD|SH|SS).*)$",
+            "regex": "^(?:(?<hdr>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}:\\d{2}:\\d{2}\\.\\d{3}\\s+\\[(?:RX|TX)\\])\\s+-\\s+)?\\s*(?<payload>(?:#\\d+\\s+)?AT(?:#|\\+)(?:SSLSECDATA|LPURCMODE|CACHEDNS|DIALMODE|SCFGEXT2|SCFGEXT3|CGDCONT|DTMFCFG|E2SMSRI|ISMSCFG|SCFGEXT|SMSMODE|TEMPMON|DVICLK|FTPCFG|M2MATP|SWPKGV|CEVDP|CODEC|HWREV|PSMRI|RFSTS|SGACT|SSEND|SSLEN|CCID|CFLO|CFVR|DTMF|MONI|PSEL|QDNS|SCFG|STIA|WS46|BND|DVI|GMM|GMR|QSS|SD|SH|SS)(?=[=?\\s]|#\\d|$).*)$",
             "type": "string"
         },
         {
@@ -403,6 +403,81 @@
             "name": "at_command_CFVR_block",
             "offset": null,
             "width": 0
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "cid",
+                    "name": "cid",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "pdp_type",
+                    "enumMap": {
+                        "IP": "IPv4 PDP context",
+                        "IPV4V6": "dual-stack PDP context",
+                        "IPV6": "IPv6 PDP context"
+                    },
+                    "format": "enum",
+                    "name": "pdp_type",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "apn",
+                    "name": "apn",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "pdp_addr",
+                    "name": "pdp_address",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "d_comp",
+                    "name": "data_compression",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "h_comp",
+                    "name": "header_compression",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "more",
+                    "name": "more_args",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_CGDCONT_block",
+            "offset": null,
+            "regex": "^(?:(?<cid>\\d+)(?:,\"(?<pdp_type>[^\"]*)\"(?:,\"(?<apn>[^\"]*)\"(?:,\"(?<pdp_addr>[^\"]*)\"(?:,(?<d_comp>\\d*)(?:,(?<h_comp>\\d*)(?:,(?<more>.*))?)?)?)?)?)?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
         },
         {
             "bufferCapture": null,
@@ -1799,7 +1874,7 @@
             "format": "match",
             "name": "at_command_payload_known_block",
             "offset": null,
-            "regex": "^(?:(?<channel>#\\d+)\\s+)?(?<token>AT(?<sigil>[+#])(?<command_key>(?:SSLSECDATA|LPURCMODE|CACHEDNS|DIALMODE|SCFGEXT2|SCFGEXT3|CGDCONT|DTMFCFG|E2SMSRI|ISMSCFG|SCFGEXT|SMSMODE|TEMPMON|DVICLK|FTPCFG|M2MATP|SWPKGV|CEVDP|CODEC|HWREV|PSMRI|RFSTS|SGACT|SSEND|SSLEN|CCID|CFLO|CFVR|DTMF|MONI|PSEL|QDNS|SCFG|STIA|WS46|BND|DVI|GMM|GMR|QSS|SD|SH|SS)))(?<op>=\\?|\\?|=|)(?<args>.*?)(?:\\r?#\\d+\\s*)?$",
+            "regex": "^(?:(?<channel>#\\d+)\\s+)?(?<token>AT(?<sigil>[+#])(?<command_key>(?:SSLSECDATA|LPURCMODE|CACHEDNS|DIALMODE|SCFGEXT2|SCFGEXT3|CGDCONT|DTMFCFG|E2SMSRI|ISMSCFG|SCFGEXT|SMSMODE|TEMPMON|DVICLK|FTPCFG|M2MATP|SWPKGV|CEVDP|CODEC|HWREV|PSMRI|RFSTS|SGACT|SSEND|SSLEN|CCID|CFLO|CFVR|DTMF|MONI|PSEL|QDNS|SCFG|STIA|WS46|BND|DVI|GMM|GMR|QSS|SD|SH|SS))(?=[=?\\s]|#\\d|$))(?<op>=\\?|\\?|=|)(?<args>.*?)(?:\\r?#\\d+\\s*)?$",
             "type": "string",
             "width": null
         },

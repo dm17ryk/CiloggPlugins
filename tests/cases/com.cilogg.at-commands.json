@@ -25,6 +25,17 @@
                  "pdp_type": "dual-stack PDP context", "apn": "internet"}
     },
     {
+      "text": "AT+CGDCONT=1,\"IP\",\"internet\"",
+      "preview": "Modem AT command (known)",
+      "fields": {"token": "AT+CGDCONT", "operation": "set", "cid": "1",
+                 "pdp_type": "IPv4 PDP context", "apn": "internet"}
+    },
+    {
+      "text": "AT#SGACTIVATE=1",
+      "preview": "Modem AT command (generic fallback)",
+      "fields": {"command_key": "SGACTIVATE", "operation": "set", "raw_args": "1"}
+    },
+    {
       "text": "AT#QSS?",
       "preview": "Modem AT command (known)",
       "fields": {"token": "AT#QSS", "operation": "read"}
