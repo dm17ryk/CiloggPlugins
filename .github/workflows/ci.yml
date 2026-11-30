@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  # The released CILogg the packs are installed in. Raise it to test against a newer CILogg.
+  CILOGG_RELEASE: continuous-26.04.2.1604
+
+jobs:
+  checks:
+    name: Manifests, catalog and tool tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: tools/build_catalog.py is klogg's at the pinned revision
+        run: |
+          revision=$(cat tools/KLOGG_REVISION)
+          curl -sSfL -o "$RUNNER_TEMP/build_catalog.py" \
+            "https://raw.githubusercontent.com/dm17ryk/klogg/$revision/scripts/plugins/build_catalog.py"
+          cmp tools/build_catalog.py "$RUNNER_TEMP/build_catalog.py"
+      - name: Sources, pack manifests and content; the catalog and packages are up to date
+        run: python3 tools/check_repo.py
+      - name: Tool unit tests
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
+
+  confidential:
+    name: Confidential content scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan every file and every package ZIP
+        run: python3 tools/scan_confidential.py
+
+  install:
+    name: Install, enable and exercise every pack in CILogg
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find whether a pack carries Lua for TShark
+        id: needs
+        shell: bash
+        run: |
+          python -c "import json,sys; c=json.load(open('plugins.json',encoding='utf-8')); print('lua=' + str(any('lua' in e.get('contents', []) for e in c['plugins'])).lower())" >> "$GITHUB_OUTPUT"
+      - name: Install Wireshark (tshark, text2pcap)
+        if: steps.needs.outputs.lua == 'true'
+        shell: bash
+        run: |
+          choco install wireshark --no-progress -y
+          echo "TSHARK=C:/Program Files/Wireshark/tshark.exe" >> "$GITHUB_ENV"
+          echo "TEXT2PCAP=C:/Program Files/Wireshark/text2pcap.exe" >> "$GITHUB_ENV"
+      - name: Download CILogg
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh release download "$CILOGG_RELEASE" -R dm17ryk/klogg -p "*-x64-Qt6-portable.zip" -D "$RUNNER_TEMP"
+          unzip -q "$RUNNER_TEMP"/*-x64-Qt6-portable.zip -d "$RUNNER_TEMP/cilogg"
+          exe=$(find "$RUNNER_TEMP/cilogg" -name cilogg.exe -print -quit)
+          test -n "$exe" || { echo "cilogg.exe is not in the release zip"; exit 1; }
+          echo "CILOGG_EXE=$exe" >> "$GITHUB_ENV"
+      - name: Install each package ZIP, enable it and decode its test cases
+        shell: bash
+        run: python tests/install_packs.py --cilogg "$CILOGG_EXE"

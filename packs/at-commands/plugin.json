@@ -1,0 +1,14 @@
+{
+  "id": "com.cilogg.at-commands",
+  "name": "Modem AT commands",
+  "version": "1.0.0",
+  "description": "Previews of Telit and 3GPP AT commands, responses, URCs, CME errors, final result codes and socket payloads, from the public modem documentation.",
+  "protocol_version": 1,
+  "kind": "config-pack",
+  "pack_format": 1,
+  "license": "GPL-3.0-or-later",
+  "homepage": "https://github.com/dm17ryk/CiloggPlugins/tree/main/packs/at-commands",
+  "content": {
+    "previews": "previews.json"
+  }
+}

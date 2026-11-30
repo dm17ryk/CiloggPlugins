@@ -1,0 +1,3 @@
+# Text files keep LF in the repository and on checkout, so the checks and builds are byte-stable.
+* text=auto eol=lf
+*.zip binary
