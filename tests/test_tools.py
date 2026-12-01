@@ -130,12 +130,19 @@ class CheckerTest(unittest.TestCase):
             "blocks": []})
         self.assertIn("missing blocks ['nothing']", " ".join(self.errors()))
 
-    def test_block_placeholders_are_not_checked(self):
+    def test_a_block_placeholder_needs_a_field_of_its_name(self):
         self.write(self.pack / "previews.json", {
-            "version": 1, "previews": [{"name": "Demo", "fields": [{"block": "x_{key}_block"}]}],
+            "version": 1, "previews": [{"name": "Demo", "fields": [
+                {"name": "key", "capture": "key"}, {"block": "x_{key}_block"}]}],
             "blocks": []})
         self.build()
         self.assertEqual(self.errors(), [])
+        # The key captured only under another field name does not fill the placeholder.
+        self.write(self.pack / "previews.json", {
+            "version": 1, "previews": [{"name": "Demo", "fields": [
+                {"name": "meaning", "capture": "key"}, {"block": "x_{key}_block"}]}],
+            "blocks": []})
+        self.assertIn("x_{key}_block needs a field named key", " ".join(self.errors()))
 
     def test_an_unlisted_pack_fails(self):
         other = self.folder / "packs" / "other"

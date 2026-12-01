@@ -6,6 +6,7 @@
   "protocol_version": 1,
   "kind": "config-pack",
   "pack_format": 1,
+  "min_host_version": "26.04.2.1647",
   "license": "GPL-3.0-or-later",
   "homepage": "https://github.com/dm17ryk/CiloggPlugins/tree/main/packs/at-commands",
   "content": {

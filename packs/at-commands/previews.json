@@ -1795,6 +1795,14 @@
                 {
                     "bufferCapture": null,
                     "capture": "command_key",
+                    "name": "command_key",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "command_key",
                     "enumMap": {
                         "BND": "Select Band",
                         "CACHEDNS": "DNS Response Caching",
@@ -2429,6 +2437,14 @@
                     "bufferCapture": null,
                     "capture": "token",
                     "name": "token",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "response_key",
+                    "name": "response_key",
                     "offset": null,
                     "source": "capture",
                     "width": null

@@ -11,7 +11,7 @@ permissions:
 
 env:
   # The released CILogg the packs are installed in. Raise it to test against a newer CILogg.
-  CILOGG_RELEASE: continuous-26.04.2.1604
+  CILOGG_RELEASE: continuous-26.04.2.1647
 
 jobs:
   checks:

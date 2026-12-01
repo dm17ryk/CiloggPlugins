@@ -8,11 +8,12 @@
       "version": "1.0.0",
       "protocol_version": 1,
       "url": "https://raw.githubusercontent.com/dm17ryk/CiloggPlugins/main/packages/com.cilogg.at-commands-1.0.0.zip",
-      "sha256": "fa09694068b98b66405ad0d8ef856b5ba5024e2e449b9262da4ca6d79139e082",
+      "sha256": "62d0040b2155cf4529f5284fc3118d238e692a69d7360f6d9616f7b4cc9436d6",
       "kind": "config-pack",
       "contents": [
         "previews"
       ],
+      "min_host_version": "26.04.2.1647",
       "homepage": "https://github.com/dm17ryk/CiloggPlugins/tree/main/packs/at-commands",
       "license": "GPL-3.0-or-later",
       "source_repository": {

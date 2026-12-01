@@ -154,9 +154,21 @@ class Checker:
                 # CILogg refuses to enable a pack whose preview name another enabled pack uses.
                 self.error(f"{where}: preview {name!r} is also in {owner}")
         missing = set()
+        unresolved = set()
 
         def references(node):
             if isinstance(node, dict):
+                fields = node.get("fields")
+                if isinstance(fields, list):
+                    # CILogg fills {name} in a block reference from a field of that name in the
+                    # same fields list; without one the reference never resolves.
+                    named = {f.get("name") for f in fields if isinstance(f, dict)}
+                    for field in fields:
+                        block = field.get("block") if isinstance(field, dict) else None
+                        if isinstance(block, str):
+                            for name in re.findall(r"\{([^{}]+)\}", block):
+                                if name not in named:
+                                    unresolved.add(f"{block} needs a field named {name}")
                 block = node.get("block")
                 # A name with {placeholders} is resolved at decode time, with fallbacks.
                 if isinstance(block, str) and "{" not in block and block not in block_names:
@@ -169,6 +181,8 @@ class Checker:
         references(document)
         if missing:
             self.error(f"{where}: {path.name} references missing blocks {sorted(missing)}")
+        for message in sorted(unresolved):
+            self.error(f"{where}: {path.name}: {message}")
 
     def check_lua(self, folder: Path, lua, where: str) -> set:
         if not isinstance(lua, dict) or not isinstance(lua.get("folder"), str) \
