@@ -2050,12 +2050,20 @@
                     "offset": null,
                     "source": "capture",
                     "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "more",
+                    "name": "more_args",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
                 }
             ],
             "format": "match",
             "name": "at_response_CGDCONT_block",
             "offset": null,
-            "regex": "^(?<cid>\\d+),\"(?<pdp_type>[^\"]+)\",\"(?<apn>[^\"]*)\",\"(?<pdp_addr>[^\"]*)\",(?<d_comp>\\d+),(?<h_comp>\\d+),(?<ipv4addralloc>\\d+),(?<request_type>\\d+)$",
+            "regex": "^(?<cid>\\d+),\"(?<pdp_type>[^\"]*)\",\"(?<apn>[^\"]*)\",\"(?<pdp_addr>[^\"]*)\",(?<d_comp>\\d+),(?<h_comp>\\d+)(?:,(?<ipv4addralloc>\\d*)(?:,(?<request_type>\\d*)(?:,(?<more>.*))?)?)?$",
             "source": "capture",
             "type": "string",
             "width": null
@@ -2116,12 +2124,20 @@
                     "offset": null,
                     "source": "capture",
                     "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "addr2",
+                    "name": "address_2",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
                 }
             ],
             "format": "match",
             "name": "at_response_CGPADDR_block",
             "offset": null,
-            "regex": "^(?<cid>\\d+),\"(?<addr>[^\"]+)\"$",
+            "regex": "^(?<cid>\\d+)(?:,\"?(?<addr>[^\",]*)\"?(?:,\"?(?<addr2>[^\",]*)\"?)?)?$",
             "source": "capture",
             "type": "string",
             "width": null

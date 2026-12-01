@@ -8,7 +8,7 @@
       "version": "1.0.0",
       "protocol_version": 1,
       "url": "https://raw.githubusercontent.com/dm17ryk/CiloggPlugins/main/packages/com.cilogg.at-commands-1.0.0.zip",
-      "sha256": "62d0040b2155cf4529f5284fc3118d238e692a69d7360f6d9616f7b4cc9436d6",
+      "sha256": "c7e43becd8ad27e346d4354ddce11d8ac2a048f453c8394bac4c541e79e366f1",
       "kind": "config-pack",
       "contents": [
         "previews"

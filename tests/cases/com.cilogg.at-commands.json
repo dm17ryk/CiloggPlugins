@@ -4,77 +4,167 @@
     {
       "text": "29/11/2026 10:15:02.123 [TX] - AT#SGACT=1,1",
       "preview": "Modem AT command (known)",
-      "fields": {"direction": "transmitted / host-originated log line", "time": "10:15:02.123",
-                 "token": "AT#SGACT", "meaning": "PDP Context Activation", "operation": "set",
-                 "cid": "1", "state": "activate / bind PDP context"}
+      "fields": {
+        "direction": "transmitted / host-originated log line",
+        "time": "10:15:02.123",
+        "token": "AT#SGACT",
+        "meaning": "PDP Context Activation",
+        "operation": "set",
+        "cid": "1",
+        "state": "activate / bind PDP context"
+      }
     },
     {
       "text": "AT#SGACT=1,1",
       "preview": "Modem AT command (known)",
-      "fields": {"token": "AT#SGACT", "operation": "set", "state": "activate / bind PDP context"}
+      "fields": {
+        "token": "AT#SGACT",
+        "operation": "set",
+        "state": "activate / bind PDP context"
+      }
     },
     {
       "text": "#SGACT: 192.0.2.10",
       "preview": "Modem AT response / URC (known)",
-      "fields": {"token": "#SGACT", "ip_address": "192.0.2.10"}
+      "fields": {
+        "token": "#SGACT",
+        "ip_address": "192.0.2.10"
+      }
     },
     {
       "text": "+CGDCONT: 1,\"IPV4V6\",\"internet\",\"\",0,0,0,0",
       "preview": "Modem AT response / URC (known)",
-      "fields": {"meaning": "PDP context definition", "cid": "1",
-                 "pdp_type": "dual-stack PDP context", "apn": "internet"}
+      "fields": {
+        "meaning": "PDP context definition",
+        "cid": "1",
+        "pdp_type": "dual-stack PDP context",
+        "apn": "internet"
+      }
+    },
+    {
+      "text": "+CGDCONT: 2,\"IP\",\"internet\",\"\",0,0",
+      "preview": "Modem AT response / URC (known)",
+      "fields": {
+        "cid": "2",
+        "pdp_type": "IPv4 PDP context",
+        "apn": "internet",
+        "header_compression": "0"
+      }
+    },
+    {
+      "text": "+CGDCONT: 3,\"IPV6\",\"ims\",\"\",0,0,0,0,0,0,1",
+      "preview": "Modem AT response / URC (known)",
+      "fields": {
+        "cid": "3",
+        "apn": "ims",
+        "request_type": "0",
+        "more_args": "0,0,1"
+      }
+    },
+    {
+      "text": "+CGPADDR: 1",
+      "preview": "Modem AT response / URC (known)",
+      "fields": {
+        "cid": "1"
+      }
+    },
+    {
+      "text": "+CGPADDR: 1,\"192.0.2.10\"",
+      "preview": "Modem AT response / URC (known)",
+      "fields": {
+        "cid": "1",
+        "address": "192.0.2.10"
+      }
+    },
+    {
+      "text": "+CGPADDR: 1,\"192.0.2.10\",\"2001:db8::1\"",
+      "preview": "Modem AT response / URC (known)",
+      "fields": {
+        "address": "192.0.2.10",
+        "address_2": "2001:db8::1"
+      }
     },
     {
       "text": "AT+CGDCONT=1,\"IP\",\"internet\"",
       "preview": "Modem AT command (known)",
-      "fields": {"token": "AT+CGDCONT", "operation": "set", "cid": "1",
-                 "pdp_type": "IPv4 PDP context", "apn": "internet"}
+      "fields": {
+        "token": "AT+CGDCONT",
+        "operation": "set",
+        "cid": "1",
+        "pdp_type": "IPv4 PDP context",
+        "apn": "internet"
+      }
     },
     {
       "text": "AT#SGACTIVATE=1",
       "preview": "Modem AT command (generic fallback)",
-      "fields": {"command_key": "SGACTIVATE", "operation": "set", "raw_args": "1"}
+      "fields": {
+        "command_key": "SGACTIVATE",
+        "operation": "set",
+        "raw_args": "1"
+      }
     },
     {
       "text": "AT#QSS?",
       "preview": "Modem AT command (known)",
-      "fields": {"token": "AT#QSS", "operation": "read"}
+      "fields": {
+        "token": "AT#QSS",
+        "operation": "read"
+      }
     },
     {
       "text": "29/11/2026 10:15:03.001 [RX] - #QSS: 2",
       "preview": "Modem AT response / URC (known)",
-      "fields": {"direction": "received / modem-originated log line",
-                 "sim_status": "SIM inserted and PIN unlocked"}
+      "fields": {
+        "direction": "received / modem-originated log line",
+        "sim_status": "SIM inserted and PIN unlocked"
+      }
     },
     {
       "text": "AT+COPS=0",
       "preview": "Modem AT command (generic fallback)",
-      "fields": {"command_key": "COPS", "operation": "set", "raw_args": "0"}
+      "fields": {
+        "command_key": "COPS",
+        "operation": "set",
+        "raw_args": "0"
+      }
     },
     {
       "text": "+CREG: 0,1",
       "preview": "Modem AT response / URC (generic fallback)",
-      "fields": {"token": "+CREG"}
+      "fields": {
+        "token": "+CREG"
+      }
     },
     {
       "text": "+CME ERROR: 1001",
       "preview": "Modem AT CME error",
-      "fields": {"code": "1001", "meaning": "SSL certs and keys wrong or not stored"}
+      "fields": {
+        "code": "1001",
+        "meaning": "SSL certs and keys wrong or not stored"
+      }
     },
     {
       "text": "29/11/2026 10:15:02.200 [RX] - OK",
       "preview": "Modem AT final result code",
-      "fields": {"result": "success / command accepted"}
+      "fields": {
+        "result": "success / command accepted"
+      }
     },
     {
       "text": "ERROR",
       "preview": "Modem AT final result code",
-      "fields": {"result": "generic failure"}
+      "fields": {
+        "result": "generic failure"
+      }
     },
     {
       "text": "> #1 \"hello\"",
       "preview": "Modem AT socket send payload",
-      "fields": {"channel": "#1", "socket_payload": "hello"}
+      "fields": {
+        "channel": "#1",
+        "socket_payload": "hello"
+      }
     }
   ]
 }
