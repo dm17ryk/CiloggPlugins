@@ -1,0 +1,14 @@
+{
+  "packages": [
+    {
+      "path": "packs/at-commands",
+      "os": ["any"],
+      "arch": ["any"],
+      "source_repository": {
+        "url": "https://github.com/dm17ryk/CiloggPlugins",
+        "path": "packs/at-commands",
+        "branch": "main"
+      }
+    }
+  ]
+}

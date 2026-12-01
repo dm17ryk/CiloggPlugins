@@ -1,0 +1,2508 @@
+{
+    "version": 1,
+    "previews": [
+        {
+            "bufferCapture": "payload",
+            "enabled": true,
+            "fields": [
+                {
+                    "block": "at_log_header_block",
+                    "bufferCapture": null,
+                    "capture": "hdr",
+                    "format": "block",
+                    "name": "header",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "block": "at_command_payload_known_block",
+                    "bufferCapture": null,
+                    "capture": null,
+                    "name": "command",
+                    "offset": null,
+                    "source": "block",
+                    "width": null
+                }
+            ],
+            "format": "fields",
+            "name": "Modem AT command (known)",
+            "offset": null,
+            "regex": "^(?:(?<hdr>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}:\\d{2}:\\d{2}\\.\\d{3}\\s+\\[(?:RX|TX)\\])\\s+-\\s+)?\\s*(?<payload>(?:#\\d+\\s+)?AT(?:#|\\+)(?:SSLSECDATA|LPURCMODE|CACHEDNS|DIALMODE|SCFGEXT2|SCFGEXT3|CGDCONT|DTMFCFG|E2SMSRI|ISMSCFG|SCFGEXT|SMSMODE|TEMPMON|DVICLK|FTPCFG|M2MATP|SWPKGV|CEVDP|CODEC|HWREV|PSMRI|RFSTS|SGACT|SSEND|SSLEN|CCID|CFLO|CFVR|DTMF|MONI|PSEL|QDNS|SCFG|STIA|WS46|BND|DVI|GMM|GMR|QSS|SD|SH|SS)(?=[=?\\s]|#\\d|$).*)$",
+            "type": "string"
+        },
+        {
+            "bufferCapture": "payload",
+            "enabled": true,
+            "fields": [
+                {
+                    "block": "at_log_header_block",
+                    "bufferCapture": null,
+                    "capture": "hdr",
+                    "format": "block",
+                    "name": "header",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "block": "at_command_payload_generic_block",
+                    "bufferCapture": null,
+                    "capture": null,
+                    "name": "command",
+                    "offset": null,
+                    "source": "block",
+                    "width": null
+                }
+            ],
+            "format": "fields",
+            "name": "Modem AT command (generic fallback)",
+            "offset": null,
+            "regex": "^(?:(?<hdr>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}:\\d{2}:\\d{2}\\.\\d{3}\\s+\\[(?:RX|TX)\\])\\s+-\\s+)?\\s*(?<payload>(?:#\\d+\\s+)?AT(?:#|\\+)[A-Z0-9]+.*)$",
+            "type": "string"
+        },
+        {
+            "bufferCapture": null,
+            "enabled": true,
+            "fields": [
+                {
+                    "block": "at_log_header_block",
+                    "bufferCapture": null,
+                    "capture": "hdr",
+                    "format": "block",
+                    "name": "header",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "code",
+                    "name": "code",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "code",
+                    "enumMap": {
+                        "1000": "SSL not activated",
+                        "1001": "SSL certs and keys wrong or not stored",
+                        "1002": "SSL generic error",
+                        "1003": "SSL already activated",
+                        "1004": "SSL error during handshake",
+                        "1005": "SSL socket error",
+                        "1006": "SSL invalid state",
+                        "1007": "SSL cannot activate",
+                        "1008": "SSL not connected",
+                        "1009": "SSL already connected",
+                        "1010": "SSL error enc/dec data",
+                        "1011": "SSL disconnected",
+                        "323": "parameter error",
+                        "550": "generic undocumented error",
+                        "551": "wrong state",
+                        "552": "wrong mode",
+                        "553": "context already activated",
+                        "554": "stack already active",
+                        "555": "activation failed",
+                        "556": "context not opened",
+                        "557": "can not setup socket",
+                        "558": "can not resolve DN",
+                        "559": "time-out in opening socket",
+                        "560": "can not open socket",
+                        "561": "remote disconnected or time-out",
+                        "562": "connection failed",
+                        "563": "tx error",
+                        "564": "already listening",
+                        "565": "socket disconnection",
+                        "566": "can not resume socket",
+                        "567": "ip version type incompatible",
+                        "568": "ipv6 not enabled",
+                        "600": "generic undocumented FTP error",
+                        "601": "wrong state",
+                        "602": "can not activate",
+                        "603": "can not resolve name",
+                        "604": "can not allocate control socket",
+                        "605": "can not connect control socket",
+                        "606": "bad or no response from server",
+                        "607": "not connected",
+                        "608": "already connected",
+                        "609": "context down",
+                        "612": "resource used by other instance",
+                        "613": "data socket yet opened in cmdmode",
+                        "614": "FTP cmdmode data socket closed",
+                        "615": "FTP not connected",
+                        "616": "FTP disconnected",
+                        "681": "network search aborted",
+                        "682": "PTM mode",
+                        "683": "network search terminated",
+                        "684": "CSG search processing",
+                        "690": "active call state",
+                        "691": "RR connection established",
+                        "770": "SIM invalid",
+                        "900": "no response for AT command"
+                    },
+                    "format": "enum",
+                    "name": "meaning",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "fields",
+            "name": "Modem AT CME error",
+            "offset": null,
+            "regex": "^(?:(?<hdr>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}:\\d{2}:\\d{2}\\.\\d{3}\\s+\\[(?:RX|TX)\\])\\s+-\\s+)?\\s*\\+CME ERROR:\\s*(?<code>\\d+)\\s*$",
+            "type": "string"
+        },
+        {
+            "bufferCapture": null,
+            "enabled": true,
+            "fields": [
+                {
+                    "block": "at_log_header_block",
+                    "bufferCapture": null,
+                    "capture": "hdr",
+                    "format": "block",
+                    "name": "header",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "result",
+                    "enumMap": {
+                        "ERROR": "generic failure",
+                        "OK": "success / command accepted"
+                    },
+                    "format": "enum",
+                    "name": "result",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "fields",
+            "name": "Modem AT final result code",
+            "offset": null,
+            "regex": "^(?:(?<hdr>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}:\\d{2}:\\d{2}\\.\\d{3}\\s+\\[(?:RX|TX)\\])\\s+-\\s+)?\\s*(?<result>OK|ERROR)\\s*$",
+            "type": "string"
+        },
+        {
+            "bufferCapture": "payload",
+            "enabled": true,
+            "fields": [
+                {
+                    "block": "at_log_header_block",
+                    "bufferCapture": null,
+                    "capture": "hdr",
+                    "format": "block",
+                    "name": "header",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "block": "at_response_payload_known_block",
+                    "bufferCapture": null,
+                    "capture": null,
+                    "name": "response",
+                    "offset": null,
+                    "source": "block",
+                    "width": null
+                }
+            ],
+            "format": "fields",
+            "name": "Modem AT response / URC (known)",
+            "offset": null,
+            "regex": "^(?:(?<hdr>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}:\\d{2}:\\d{2}\\.\\d{3}\\s+\\[(?:RX|TX)\\])\\s+-\\s+)?\\s*(?<payload>(?:#\\d+\\s+)?(?:#|\\+)(?:CGDCONT|CGPADDR|CEVDP|SGACT|SSLEN|CFVR|CGEV|QDNS|WS46|QSS|SS)\\s*:.*)$",
+            "type": "string"
+        },
+        {
+            "bufferCapture": "payload",
+            "enabled": true,
+            "fields": [
+                {
+                    "block": "at_log_header_block",
+                    "bufferCapture": null,
+                    "capture": "hdr",
+                    "format": "block",
+                    "name": "header",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "block": "at_response_payload_generic_block",
+                    "bufferCapture": null,
+                    "capture": null,
+                    "name": "response",
+                    "offset": null,
+                    "source": "block",
+                    "width": null
+                }
+            ],
+            "format": "fields",
+            "name": "Modem AT response / URC (generic fallback)",
+            "offset": null,
+            "regex": "^(?:(?<hdr>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}:\\d{2}:\\d{2}\\.\\d{3}\\s+\\[(?:RX|TX)\\])\\s+-\\s+)?\\s*(?<payload>(?:#\\d+\\s+)?(?:#|\\+)[A-Z0-9 ]+\\s*:.*)$",
+            "type": "string"
+        },
+        {
+            "bufferCapture": null,
+            "enabled": true,
+            "fields": [
+                {
+                    "block": "at_log_header_block",
+                    "bufferCapture": null,
+                    "capture": "hdr",
+                    "format": "block",
+                    "name": "header",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "channel",
+                    "name": "channel",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "data",
+                    "name": "socket_payload",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "fields",
+            "name": "Modem AT socket send payload",
+            "offset": null,
+            "regex": "^(?:(?<hdr>\\d{2}/\\d{2}/\\d{4}\\s+\\d{2}:\\d{2}:\\d{2}\\.\\d{3}\\s+\\[(?:RX|TX)\\])\\s+-\\s+)?\\s*>\\s*(?:(?<channel>#\\d+)\\s+)?\"(?<data>[^\"]*)\"\\s*$",
+            "type": "string"
+        }
+    ],
+    "blocks": [
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "raw",
+                    "name": "raw_args",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_BND_block",
+            "offset": null,
+            "regex": "^(?<raw>.*)$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "mode",
+                    "enumMap": {
+                        "0": "disabled and cache cleared",
+                        "1": "enabled"
+                    },
+                    "format": "enum",
+                    "name": "mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_CACHEDNS_block",
+            "offset": null,
+            "regex": "^(?:(?<mode>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": null,
+            "name": "at_command_CCID_block",
+            "offset": null,
+            "width": 0
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "domain",
+                    "enumMap": {
+                        "1": "CS voice only",
+                        "2": "CS preferred, IMS as secondary",
+                        "3": "IMS preferred, CS as secondary",
+                        "4": "IMS only"
+                    },
+                    "format": "enum",
+                    "name": "voice_domain_preference",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_CEVDP_block",
+            "offset": null,
+            "regex": "^(?:(?<domain>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "enable",
+                    "enumMap": {
+                        "0": "disable command-mode flow control",
+                        "1": "enable command-mode flow control"
+                    },
+                    "format": "enum",
+                    "name": "enable",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_CFLO_block",
+            "offset": null,
+            "regex": "^(?:(?<enable>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": null,
+            "name": "at_command_CFVR_block",
+            "offset": null,
+            "width": 0
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "cid",
+                    "name": "cid",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "pdp_type",
+                    "enumMap": {
+                        "IP": "IPv4 PDP context",
+                        "IPV4V6": "dual-stack PDP context",
+                        "IPV6": "IPv6 PDP context"
+                    },
+                    "format": "enum",
+                    "name": "pdp_type",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "apn",
+                    "name": "apn",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "pdp_addr",
+                    "name": "pdp_address",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "d_comp",
+                    "name": "data_compression",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "h_comp",
+                    "name": "header_compression",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "more",
+                    "name": "more_args",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_CGDCONT_block",
+            "offset": null,
+            "regex": "^(?:(?<cid>\\d+)(?:,\"(?<pdp_type>[^\"]*)\"(?:,\"(?<apn>[^\"]*)\"(?:,\"(?<pdp_addr>[^\"]*)\"(?:,(?<d_comp>\\d*)(?:,(?<h_comp>\\d*)(?:,(?<more>.*))?)?)?)?)?)?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "codec",
+                    "name": "codec_mask",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_CODEC_block",
+            "offset": null,
+            "regex": "^(?:(?<codec>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "mode",
+                    "enumMap": {
+                        "0": "voice call only; OK on remote ringing",
+                        "1": "voice call only; OK after answer",
+                        "2": "voice + data style progress notifications"
+                    },
+                    "format": "enum",
+                    "name": "mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_DIALMODE_block",
+            "offset": null,
+            "regex": "^(?:(?<mode>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "raw",
+                    "name": "profile",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_DTMFCFG_block",
+            "offset": null,
+            "regex": "^(?<raw>.*)$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "mode",
+                    "enumMap": {
+                        "0": "disable DTMF decoder",
+                        "1": "enable DTMF decoder",
+                        "2": "enable decoder without URC notify"
+                    },
+                    "format": "enum",
+                    "name": "mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_DTMF_block",
+            "offset": null,
+            "regex": "^(?:(?<mode>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "raw",
+                    "name": "raw_args",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_DVICLK_block",
+            "offset": null,
+            "regex": "^(?<raw>.*)$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "raw",
+                    "name": "raw_args",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_DVI_block",
+            "offset": null,
+            "regex": "^(?<raw>.*)$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "n",
+                    "name": "ri_pulse_ms",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_E2SMSRI_block",
+            "offset": null,
+            "regex": "^(?:(?<n>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "tout",
+                    "name": "timeout_x100ms",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "IPPignoring",
+                    "enumMap": {
+                        "0": "disabled",
+                        "1": "enabled"
+                    },
+                    "format": "enum",
+                    "name": "ip_private_ignoring",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "FTPSEn",
+                    "enumMap": {
+                        "0": "plain FTP",
+                        "1": "FTPS enabled"
+                    },
+                    "format": "enum",
+                    "name": "ftps_security",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "FTPext",
+                    "enumMap": {
+                        "0": "always EPRT/EPSV",
+                        "1": "PORT/PASV for IPv4 when possible"
+                    },
+                    "format": "enum",
+                    "name": "ftp_extension_mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_FTPCFG_block",
+            "offset": null,
+            "regex": "^(?:(?<tout>\\d+),(?<IPPignoring>\\d+)(?:,(?<FTPSEn>\\d+)(?:,(?<FTPext>\\d+))?)?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": null,
+            "name": "at_command_GMM_block",
+            "offset": null,
+            "width": 0
+        },
+        {
+            "bufferCapture": null,
+            "capture": null,
+            "name": "at_command_GMR_block",
+            "offset": null,
+            "width": 0
+        },
+        {
+            "bufferCapture": null,
+            "capture": null,
+            "name": "at_command_HWREV_block",
+            "offset": null,
+            "width": 0
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "mode",
+                    "enumMap": {
+                        "0": "SMS not invoked over IP / IMS",
+                        "1": "SMS preferred over IP / IMS"
+                    },
+                    "format": "enum",
+                    "name": "outgoing_sms_transport",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_ISMSCFG_block",
+            "offset": null,
+            "regex": "^(?:(?<mode>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "raw",
+                    "name": "raw_args",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_LPURCMODE_block",
+            "offset": null,
+            "regex": "^(?<raw>.*)$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "mode",
+                    "enumMap": {
+                        "0": "disable M2M AT parser",
+                        "1": "enable M2M AT parser"
+                    },
+                    "format": "enum",
+                    "name": "mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_M2MATP_block",
+            "offset": null,
+            "regex": "^(?:(?<mode>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": null,
+            "name": "at_command_MONI_block",
+            "offset": null,
+            "width": 0
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "prof",
+                    "enumMap": {
+                        "0": "LEGACY / standard profile",
+                        "1": "SPEAKERPHONE",
+                        "10": "reserved",
+                        "11": "reserved",
+                        "2": "HEADSET",
+                        "3": "HANDSET",
+                        "4": "reserved",
+                        "5": "reserved",
+                        "6": "reserved",
+                        "7": "reserved",
+                        "8": "reserved",
+                        "9": "reserved"
+                    },
+                    "format": "enum",
+                    "name": "audio_profile",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_PSEL_block",
+            "offset": null,
+            "regex": "^(?:(?<prof>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "n",
+                    "name": "ri_pulse_ms",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_PSMRI_block",
+            "offset": null,
+            "regex": "^(?:(?<n>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "host_name",
+                    "name": "host_name",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "userIpType",
+                    "enumMap": {
+                        "0": "IPv4v6 / automatic",
+                        "1": "IPv4",
+                        "2": "IPv6"
+                    },
+                    "format": "enum",
+                    "name": "requested_ip_type",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_QDNS_block",
+            "offset": null,
+            "regex": "^(?:\"(?<host_name>[^\"]+)\",(?:\\s*)?(?<userIpType>[0-2]))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "mode",
+                    "enumMap": {
+                        "0": "URC disabled; query with AT#QSS?",
+                        "1": "URC enabled; status range 0..1",
+                        "2": "URC enabled; status range 0..3"
+                    },
+                    "format": "enum",
+                    "name": "mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_QSS_block",
+            "offset": null,
+            "regex": "^(?:(?<mode>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": null,
+            "name": "at_command_RFSTS_block",
+            "offset": null,
+            "width": 0
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "connId",
+                    "name": "conn_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "bufferStart",
+                    "enumMap": {
+                        "0": "old tx timer behavior",
+                        "1": "new tx timer behavior (restart timer on new data)"
+                    },
+                    "format": "enum",
+                    "name": "tx_timer_mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "abortConnAttempt",
+                    "enumMap": {
+                        "0": "disabled / off",
+                        "1": "enabled / on"
+                    },
+                    "format": "enum",
+                    "name": "abort_connect_attempt",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "unused_B",
+                    "name": "unused_b",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "unused_C",
+                    "name": "unused_c",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "noCarrierMode",
+                    "enumMap": {
+                        "0": "plain NO CARRIER",
+                        "1": "NO CARRIER: <connId>",
+                        "2": "NO CARRIER: <connId>, <cause>"
+                    },
+                    "format": "enum",
+                    "name": "no_carrier_format",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SCFGEXT2_block",
+            "offset": null,
+            "regex": "^(?:(?<connId>\\d+),(?<bufferStart>\\d+)(?:,(?<abortConnAttempt>\\d+)(?:,(?<unused_B>\\d+)(?:,(?<unused_C>\\d+)(?:,(?<noCarrierMode>\\d+))?)?)?)?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "connId",
+                    "name": "conn_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "immRsp",
+                    "enumMap": {
+                        "0": "disabled / off",
+                        "1": "enabled / on"
+                    },
+                    "format": "enum",
+                    "name": "immediate_command_mode_response",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "closureTypeCmdModeEnabling",
+                    "enumMap": {
+                        "0": "disabled / off",
+                        "1": "enabled / on"
+                    },
+                    "format": "enum",
+                    "name": "closure_type_cmd_mode_enabling",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "fastsring",
+                    "enumMap": {
+                        "0": "disabled / off",
+                        "1": "enabled / on"
+                    },
+                    "format": "enum",
+                    "name": "fast_sring",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "lingerTime",
+                    "name": "linger_time_seconds",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "UDPSocketMode",
+                    "enumMap": {
+                        "1": "DL any remote, UL fixed remote only",
+                        "2": "DL any remote, UL remote follows last used peer",
+                        "3": "connected UDP mode; fixed remote only"
+                    },
+                    "format": "enum",
+                    "name": "udp_socket_mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "ssendTimeout",
+                    "name": "ssend_timeout",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SCFGEXT3_block",
+            "offset": null,
+            "regex": "^(?:(?<connId>\\d+),(?<immRsp>\\d+)(?:,(?<closureTypeCmdModeEnabling>\\d+)(?:,(?<fastsring>\\d+)(?:,(?<lingerTime>\\d+)(?:,(?<UDPSocketMode>\\d+)(?:,(?<ssendTimeout>\\d+))?)?)?)?)?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "connId",
+                    "name": "conn_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "srMode",
+                    "enumMap": {
+                        "0": "normal SRING mode",
+                        "1": "SRING reports amount of data",
+                        "2": "SRING reports amount + data view",
+                        "3": "SRING reports UDP source info + data view"
+                    },
+                    "format": "enum",
+                    "name": "sring_mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "dataMode",
+                    "enumMap": {
+                        "0": "text / IRA representation",
+                        "1": "hex octets"
+                    },
+                    "format": "enum",
+                    "name": "data_view_format",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "keepalive",
+                    "name": "tcp_keepalive_minutes",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "ListenAutoRsp",
+                    "enumMap": {
+                        "0": "listen auto-response disabled",
+                        "1": "listen auto-response enabled"
+                    },
+                    "format": "enum",
+                    "name": "listen_auto_response",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "sendDataMode",
+                    "enumMap": {
+                        "0": "text / IRA representation",
+                        "1": "hex octets"
+                    },
+                    "format": "enum",
+                    "name": "ssend_data_mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SCFGEXT_block",
+            "offset": null,
+            "regex": "^(?:(?<connId>\\d+),(?<srMode>\\d+),(?<dataMode>\\d+),(?<keepalive>\\d+)(?:,(?<ListenAutoRsp>\\d+)(?:,(?<sendDataMode>\\d+))?)?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "connId",
+                    "name": "conn_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "cid",
+                    "name": "cid",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "pktSz",
+                    "name": "packet_size",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "maxTo",
+                    "name": "max_timeout",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "connTo",
+                    "name": "connect_timeout",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "txTo",
+                    "name": "tx_timeout",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SCFG_block",
+            "offset": null,
+            "regex": "^(?:(?<connId>\\d+),(?<cid>\\d+),(?<pktSz>\\d+),(?<maxTo>\\d+),(?<connTo>\\d+),(?<txTo>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "connId",
+                    "name": "conn_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "txProt",
+                    "enumMap": {
+                        "0": "TCP",
+                        "1": "UDP"
+                    },
+                    "format": "enum",
+                    "name": "transport",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "rPort",
+                    "name": "remote_port",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "IPaddr",
+                    "name": "remote_address",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "closureType",
+                    "name": "closure_type",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "lPort",
+                    "name": "local_port",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "connMode",
+                    "enumMap": {
+                        "0": "online mode",
+                        "1": "command mode"
+                    },
+                    "format": "enum",
+                    "name": "connection_mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "txTime",
+                    "name": "udp_tx_time_ms",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "userIpType",
+                    "enumMap": {
+                        "0": "IPv4v6 / automatic",
+                        "1": "IPv4",
+                        "2": "IPv6"
+                    },
+                    "format": "enum",
+                    "name": "preferred_ip_type",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SD_block",
+            "offset": null,
+            "regex": "^(?:(?<connId>\\d+),(?<txProt>\\d+),(?<rPort>\\d+),\"(?<IPaddr>[^\"]+)\"(?:,(?<closureType>\\d+)(?:,(?<lPort>\\d+)(?:,(?<connMode>\\d+)(?:,(?<txTime>\\d+)(?:,(?<userIpType>\\d+))?)?)?)?)?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "cid",
+                    "name": "cid",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "stat",
+                    "enumMap": {
+                        "0": "deactivate / unbind PDP context",
+                        "1": "activate / bind PDP context"
+                    },
+                    "format": "enum",
+                    "name": "state",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "userId",
+                    "name": "user_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "pwd",
+                    "name": "password",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SGACT_block",
+            "offset": null,
+            "regex": "^(?:(?<cid>\\d+),(?<stat>\\d+)(?:,\"(?<userId>[^\"]*)\",\"(?<pwd>[^\"]*)\")?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "connId",
+                    "name": "conn_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SH_block",
+            "offset": null,
+            "regex": "^(?:(?<connId>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "mode",
+                    "enumMap": {
+                        "1": "disable SCA-in-FDN check",
+                        "2": "enable SCA-in-FDN check when FDN is enabled"
+                    },
+                    "format": "enum",
+                    "name": "mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SMSMODE_block",
+            "offset": null,
+            "regex": "^(?:(?<mode>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "connId",
+                    "name": "conn_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SSEND_block",
+            "offset": null,
+            "regex": "^(?:(?<connId>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "SSId",
+                    "name": "ssl_socket_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "Enable",
+                    "enumMap": {
+                        "0": "deactivate SSL socket",
+                        "1": "activate SSL socket"
+                    },
+                    "format": "enum",
+                    "name": "enable",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SSLEN_block",
+            "offset": null,
+            "regex": "^(?:(?<SSId>\\d+),(?<Enable>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "SSId",
+                    "name": "ssl_socket_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "Action",
+                    "enumMap": {
+                        "0": "delete from NVM",
+                        "1": "store to NVM",
+                        "2": "read from NVM"
+                    },
+                    "format": "enum",
+                    "name": "action",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "DataType",
+                    "enumMap": {
+                        "0": "certificate",
+                        "1": "CA certificate",
+                        "2": "RSA private key"
+                    },
+                    "format": "enum",
+                    "name": "data_type",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "Size",
+                    "name": "size_bytes",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "Password",
+                    "name": "password",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SSLSECDATA_block",
+            "offset": null,
+            "regex": "^(?:(?<SSId>\\d+),(?<Action>\\d+),(?<DataType>\\d+)(?:,(?<Size>\\d+)(?:,(?<Password>.*))?)?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "connId",
+                    "name": "conn_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_SS_block",
+            "offset": null,
+            "regex": "^(?:(?<connId>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "mode",
+                    "enumMap": {
+                        "0": "disable SAT/USAT",
+                        "1": "enable SAT/USAT without #STN URC",
+                        "17": "enable SAT/USAT without #STN URC and alphabet handling",
+                        "2": "enable SAT/USAT and extended #STN URC",
+                        "3": "enable SAT/USAT and reduced #STN URC"
+                    },
+                    "format": "enum",
+                    "name": "mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "timeout",
+                    "name": "timeout_seconds",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_STIA_block",
+            "offset": null,
+            "regex": "^(?:(?<mode>\\d+)(?:,(?<timeout>\\d+))?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": null,
+            "name": "at_command_SWPKGV_block",
+            "offset": null,
+            "width": 0
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "mod",
+                    "enumMap": {
+                        "0": "set monitor parameters",
+                        "1": "trigger temperature measurement"
+                    },
+                    "format": "enum",
+                    "name": "mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "urcMode",
+                    "enumMap": {
+                        "0": "disabled / off",
+                        "1": "enabled / on"
+                    },
+                    "format": "enum",
+                    "name": "urc_mode",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "action",
+                    "name": "action_mask",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "GPIO",
+                    "name": "gpio",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_TEMPMON_block",
+            "offset": null,
+            "regex": "^(?:(?<mod>\\d+)(?:,(?<urcMode>\\d+)(?:,(?<action>\\d+)(?:,(?<GPIO>\\d+))?)?)?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "n",
+                    "enumMap": {
+                        "12": "GERAN only",
+                        "22": "UTRAN only",
+                        "25": "GERAN + UTRAN + E-UTRAN",
+                        "28": "E-UTRAN only",
+                        "29": "GERAN + UTRAN",
+                        "30": "GERAN + E-UTRAN",
+                        "31": "UTRAN + E-UTRAN",
+                        "32": "TDSCDMA only",
+                        "33": "GERAN + TDSCDMA",
+                        "34": "TDSCDMA + E-UTRAN",
+                        "35": "GERAN + TDSCDMA + E-UTRAN",
+                        "36": "GERAN + TDSCDMA + UTRAN + E-UTRAN",
+                        "37": "GERAN + TDSCDMA + UTRAN",
+                        "38": "TDSCDMA + UTRAN",
+                        "39": "TDSCDMA + UTRAN + E-UTRAN"
+                    },
+                    "format": "enum",
+                    "name": "wireless_stack",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_WS46_block",
+            "offset": null,
+            "regex": "^(?:(?<n>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": null,
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "channel",
+                    "name": "channel",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "token",
+                    "name": "token",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "command_key",
+                    "name": "command_key",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "op",
+                    "enumMap": {
+                        "": "execute",
+                        "=": "set",
+                        "=?": "test",
+                        "?": "read"
+                    },
+                    "format": "enum",
+                    "name": "operation",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "args",
+                    "name": "raw_args",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_payload_generic_block",
+            "offset": null,
+            "regex": "^(?:(?<channel>#\\d+)\\s+)?(?<token>AT(?<sigil>[+#])(?<command_key>[A-Z0-9]+))(?<op>=\\?|\\?|=|)(?<args>.*?)(?:\\r?#\\d+\\s*)?$",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": "args",
+            "capture": null,
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "channel",
+                    "name": "channel",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "token",
+                    "name": "token",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "command_key",
+                    "name": "command_key",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "command_key",
+                    "enumMap": {
+                        "BND": "Select Band",
+                        "CACHEDNS": "DNS Response Caching",
+                        "CCID": "Read ICCID",
+                        "CEVDP": "Voice Domain Preference",
+                        "CFLO": "Command Flow Control",
+                        "CFVR": "Vendor-specific / undocumented CFVR query",
+                        "CGDCONT": "Define PDP Context",
+                        "CODEC": "GSM and UMTS Audio Codec",
+                        "DIALMODE": "Set Dialing Mode",
+                        "DTMF": "Embedded DTMF Decoder Enabling",
+                        "DTMFCFG": "Embedded DTMF Decoder Configuration",
+                        "DVI": "Digital Voiceband Interface",
+                        "DVICLK": "Digital Voiceband Interface Clock",
+                        "E2SMSRI": "SMS Ring Indicator",
+                        "FTPCFG": "FTP Configuration",
+                        "GMM": "Model Identification",
+                        "GMR": "Revision Identification",
+                        "HWREV": "Hardware Identification",
+                        "ISMSCFG": "SMS Transport Configuration",
+                        "LPURCMODE": "Vendor-specific / likely low-power URC mode",
+                        "M2MATP": "M2M AT Parser",
+                        "MONI": "Cell Monitor",
+                        "PSEL": "Audio Profile Selection",
+                        "PSMRI": "Power Saving Mode Ring Indicator",
+                        "QDNS": "Query DNS",
+                        "QSS": "Query SIM Status",
+                        "RFSTS": "Read Current Network Status",
+                        "SCFG": "Socket Configuration",
+                        "SCFGEXT": "Socket Configuration Extended",
+                        "SCFGEXT2": "Socket Configuration Extended 2",
+                        "SCFGEXT3": "Socket Configuration Extended 3",
+                        "SD": "Socket Dial",
+                        "SGACT": "PDP Context Activation",
+                        "SH": "Socket Shutdown",
+                        "SMSMODE": "SMS Commands Operation Mode",
+                        "SS": "Socket Status",
+                        "SSEND": "Send Data in Command Mode",
+                        "SSLEN": "Enable a SSL Socket",
+                        "SSLSECDATA": "Manage the Security Data",
+                        "STIA": "SIM/USIM Toolkit Interface Action",
+                        "SWPKGV": "Request Software Package Version",
+                        "TEMPMON": "Temperature Monitor",
+                        "WS46": "PCCA STD-101 Select Wireless Network"
+                    },
+                    "format": "enum",
+                    "name": "meaning",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "op",
+                    "enumMap": {
+                        "": "execute",
+                        "=": "set",
+                        "=?": "test",
+                        "?": "read"
+                    },
+                    "format": "enum",
+                    "name": "operation",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "block": "at_command_{command_key}_block",
+                    "bufferCapture": null,
+                    "capture": null,
+                    "name": "details",
+                    "offset": null,
+                    "source": "block",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_command_payload_known_block",
+            "offset": null,
+            "regex": "^(?:(?<channel>#\\d+)\\s+)?(?<token>AT(?<sigil>[+#])(?<command_key>(?:SSLSECDATA|LPURCMODE|CACHEDNS|DIALMODE|SCFGEXT2|SCFGEXT3|CGDCONT|DTMFCFG|E2SMSRI|ISMSCFG|SCFGEXT|SMSMODE|TEMPMON|DVICLK|FTPCFG|M2MATP|SWPKGV|CEVDP|CODEC|HWREV|PSMRI|RFSTS|SGACT|SSEND|SSLEN|CCID|CFLO|CFVR|DTMF|MONI|PSEL|QDNS|SCFG|STIA|WS46|BND|DVI|GMM|GMR|QSS|SD|SH|SS))(?=[=?\\s]|#\\d|$))(?<op>=\\?|\\?|=|)(?<args>.*?)(?:\\r?#\\d+\\s*)?$",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "hdr",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "date",
+                    "name": "date",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "time",
+                    "name": "time",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "direction",
+                    "enumMap": {
+                        "RX": "received / modem-originated log line",
+                        "TX": "transmitted / host-originated log line"
+                    },
+                    "format": "enum",
+                    "name": "direction",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_log_header_block",
+            "offset": null,
+            "regex": "^(?<date>\\d{2}/\\d{2}/\\d{4})\\s+(?<time>\\d{2}:\\d{2}:\\d{2}\\.\\d{3})\\s+\\[(?<direction>RX|TX)\\]$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "domain",
+                    "enumMap": {
+                        "1": "CS voice only",
+                        "2": "CS preferred, IMS as secondary",
+                        "3": "IMS preferred, CS as secondary",
+                        "4": "IMS only"
+                    },
+                    "format": "enum",
+                    "name": "voice_domain_preference",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_CEVDP_block",
+            "offset": null,
+            "regex": "^(?<domain>\\d+)$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "value",
+                    "name": "value",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_CFVR_block",
+            "offset": null,
+            "regex": "^(?<value>.*)$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "cid",
+                    "name": "cid",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "pdp_type",
+                    "enumMap": {
+                        "IP": "IPv4 PDP context",
+                        "IPV4V6": "dual-stack PDP context",
+                        "IPV6": "IPv6 PDP context"
+                    },
+                    "format": "enum",
+                    "name": "pdp_type",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "apn",
+                    "name": "apn",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "pdp_addr",
+                    "name": "pdp_address",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "d_comp",
+                    "name": "data_compression",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "h_comp",
+                    "name": "header_compression",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "ipv4addralloc",
+                    "name": "ipv4_addr_alloc",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "request_type",
+                    "name": "request_type",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "more",
+                    "name": "more_args",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_CGDCONT_block",
+            "offset": null,
+            "regex": "^(?<cid>\\d+),\"(?<pdp_type>[^\"]*)\",\"(?<apn>[^\"]*)\",\"(?<pdp_addr>[^\"]*)\",(?<d_comp>\\d+),(?<h_comp>\\d+)(?:,(?<ipv4addralloc>\\d*)(?:,(?<request_type>\\d*)(?:,(?<more>.*))?)?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "event",
+                    "name": "event",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "address",
+                    "name": "address",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "cid",
+                    "name": "cid",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_CGEV_block",
+            "offset": null,
+            "regex": "^(?<event>[^,]+?)(?:,\\s*\"?(?<address>[^\",]+)\"?)?(?:,\\s*(?<cid>\\d+))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "cid",
+                    "name": "cid",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "addr",
+                    "name": "address",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "addr2",
+                    "name": "address_2",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_CGPADDR_block",
+            "offset": null,
+            "regex": "^(?<cid>\\d+)(?:,\"?(?<addr>[^\",]*)\"?(?:,\"?(?<addr2>[^\",]*)\"?)?)?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "host_name",
+                    "name": "host_name",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "ip_address",
+                    "name": "resolved_address",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_QDNS_block",
+            "offset": null,
+            "regex": "^\"(?<host_name>[^\"]+)\",\"(?<ip_address>[^\"]+)\"$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "status",
+                    "enumMap": {
+                        "0": "SIM not inserted",
+                        "1": "SIM inserted",
+                        "2": "SIM inserted and PIN unlocked",
+                        "3": "SIM inserted and READY"
+                    },
+                    "format": "enum",
+                    "name": "sim_status",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_QSS_block",
+            "offset": null,
+            "regex": "^(?<status>\\d+)$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "cid",
+                    "name": "cid",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "state",
+                    "enumMap": {
+                        "0": "deactivated / not bound",
+                        "1": "activated / bound"
+                    },
+                    "format": "enum",
+                    "name": "state",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "ip_addr_v4v6",
+                    "name": "ip_address",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "ip_addr_v6",
+                    "name": "secondary_ip_address",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_SGACT_block",
+            "offset": null,
+            "regex": "^(?:(?<cid>\\d+),(?<state>\\d+)|(?<ip_addr_v4v6>[^,]+)(?:,(?<ip_addr_v6>[^,]+))?)$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "SSId",
+                    "name": "ssl_socket_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "Enable",
+                    "enumMap": {
+                        "0": "deactivate SSL socket",
+                        "1": "activate SSL socket"
+                    },
+                    "format": "enum",
+                    "name": "enable",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_SSLEN_block",
+            "offset": null,
+            "regex": "^(?<SSId>\\d+),(?<Enable>\\d+)$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "connId",
+                    "name": "conn_id",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "state",
+                    "enumMap": {
+                        "0": "socket closed",
+                        "1": "active data transfer connection",
+                        "2": "socket suspended",
+                        "3": "socket suspended with pending data",
+                        "4": "socket listening",
+                        "5": "incoming connection pending user accept / shutdown",
+                        "6": "socket opening in progress"
+                    },
+                    "format": "enum",
+                    "name": "state",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "locIP",
+                    "name": "local_ip",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "locPort",
+                    "name": "local_port",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "remIP",
+                    "name": "remote_ip",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "remPort",
+                    "name": "remote_port",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_SS_block",
+            "offset": null,
+            "regex": "^(?<connId>\\d+),(?<state>\\d+)(?:,(?<locIP>[^,]*),(?<locPort>[^,]*),(?<remIP>[^,]*),(?<remPort>[^,]*))?$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": "args",
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "n",
+                    "enumMap": {
+                        "12": "GERAN only",
+                        "22": "UTRAN only",
+                        "25": "GERAN + UTRAN + E-UTRAN",
+                        "28": "E-UTRAN only",
+                        "29": "GERAN + UTRAN",
+                        "30": "GERAN + E-UTRAN",
+                        "31": "UTRAN + E-UTRAN",
+                        "32": "TDSCDMA only",
+                        "33": "GERAN + TDSCDMA",
+                        "34": "TDSCDMA + E-UTRAN",
+                        "35": "GERAN + TDSCDMA + E-UTRAN",
+                        "36": "GERAN + TDSCDMA + UTRAN + E-UTRAN",
+                        "37": "GERAN + TDSCDMA + UTRAN",
+                        "38": "TDSCDMA + UTRAN",
+                        "39": "TDSCDMA + UTRAN + E-UTRAN"
+                    },
+                    "format": "enum",
+                    "name": "wireless_stack",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_WS46_block",
+            "offset": null,
+            "regex": "^(?<n>\\d+)$",
+            "source": "capture",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": null,
+            "capture": null,
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "channel",
+                    "name": "channel",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "token",
+                    "name": "token",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "response_key",
+                    "name": "response_key",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "args",
+                    "name": "raw_args",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_payload_generic_block",
+            "offset": null,
+            "regex": "^(?:(?<channel>#\\d+)\\s+)?(?<token>(?<sigil>[+#])(?<response_key>[A-Z0-9 ]+))\\s*:\\s*(?<args>.*)$",
+            "type": "string",
+            "width": null
+        },
+        {
+            "bufferCapture": "args",
+            "capture": null,
+            "fields": [
+                {
+                    "bufferCapture": null,
+                    "capture": "channel",
+                    "name": "channel",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "token",
+                    "name": "token",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "response_key",
+                    "name": "response_key",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "bufferCapture": null,
+                    "capture": "response_key",
+                    "enumMap": {
+                        "CEVDP": "Voice domain preference",
+                        "CFVR": "Vendor-specific CFVR response",
+                        "CGDCONT": "PDP context definition",
+                        "CGEV": "Packet domain event URC",
+                        "CGPADDR": "PDP address report",
+                        "QDNS": "DNS query result",
+                        "QSS": "SIM status indication / report",
+                        "SGACT": "PDP context state / activation result",
+                        "SS": "Socket status",
+                        "SSLEN": "SSL socket enable status",
+                        "WS46": "Selected wireless stack / RAT family"
+                    },
+                    "format": "enum",
+                    "name": "meaning",
+                    "offset": null,
+                    "source": "capture",
+                    "width": null
+                },
+                {
+                    "block": "at_response_{response_key}_block",
+                    "bufferCapture": null,
+                    "capture": null,
+                    "name": "details",
+                    "offset": null,
+                    "source": "block",
+                    "width": null
+                }
+            ],
+            "format": "match",
+            "name": "at_response_payload_known_block",
+            "offset": null,
+            "regex": "^(?:(?<channel>#\\d+)\\s+)?(?<token>(?<sigil>[+#])(?<response_key>(?:CGDCONT|CGPADDR|CEVDP|SGACT|SSLEN|CFVR|CGEV|QDNS|WS46|QSS|SS)))\\s*:\\s*(?<args>.*)$",
+            "type": "string",
+            "width": null
+        }
+    ]
+}
